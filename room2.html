@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Room 2</title>
+        <link rel="stylesheet" href="room2.css" />
+    </head>
+
+    <body>
+        <header>
+            <div id="name"></div>
+            <div id="timer"></div>
+        </header>
+        <hr />
+        <main>
+            <p id="captionTxt"></p>
+
+            <div class="panel">
+                <div class="digits">
+                    <button class="digit-slot selected" type="button">
+                        <span class="digit">4</span>
+                    </button>
+
+                    <button class="digit-slot" type="button">
+                        <span class="digit">8</span>
+                    </button>
+
+                    <button class="digit-slot" type="button">
+                        <span class="digit">3</span>
+                    </button>
+
+                    <button class="digit-slot" type="button">
+                        <span class="digit">1</span>
+                    </button>
+
+                    <button class="digit-slot" type="button">
+                        <span class="digit">7</span>
+                    </button>
+                </div>
+
+                <p style="font-size: 0.6em; text-align: center; margin-top: 20px">Select a digit to calibrate</p>
+            </div>
+
+            <div>
+                <div class="slider">
+                    <div class="slider-heading">
+                        <label for="hue">Hue rotation</label>
+                        <output id="hueValue">0&deg;</output>
+                    </div>
+
+                    <input type="range" id="hue" min="0" max="360" step="5" value="0" />
+                </div>
+
+                <div class="slider">
+                    <div class="slider-heading">
+                        <label for="sat">Saturation</label>
+                        <output id="satValue">100%</output>
+                    </div>
+
+                    <input type="range" id="sat" min="80" max="250" step="5" value="100" />
+                </div>
+
+                <div class="slider">
+                    <div class="slider-heading">
+                        <label for="bright">Brightness</label>
+                        <output id="brightValue">100%</output>
+                    </div>
+
+                    <input type="range" id="bright" min="90" max="120" step="1" value="100" />
+                </div>
+
+                <div class="slider">
+                    <div class="slider-heading">
+                        <label for="cont">Contrast</label>
+                        <output id="contValue">100%</output>
+                    </div>
+
+                    <input type="range" id="cont" min="100" max="140" step="1" value="100" />
+                </div>
+            </div>
+
+            <div class="calibration">
+                <div class="calibration-heading">
+                    <span>CALIBRATION</span>
+                    <span id="calibrationPercentage">0&percnt;</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="calibrationBar"></div>
+                </div>
+
+                <p id="calibrationMessage">Adjust the settings to recover this channel.</p>
+            </div>
+
+            <button type="button" id="resetSelected">Reset Selected</button>
+
+            <form method="get" action="room3.html" onsubmit="return thirdRoom();">
+                <label for="code">code:</label>
+                <input id="code" type="text" />
+                <input type="submit" value="Enter" />
+                <input id="nameField" name="name" type="hidden" />
+                <input id="start" name="start" type="hidden" />
+            </form>
+        </main>
+        <script src="room2.js"></script>
+    </body>
+</html>

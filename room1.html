@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+        <title>Room 1</title>
+        <link rel="stylesheet" href="room1.css" />
+    </head>
+
+    <body>
+        <header>
+            <div id="name"></div>
+            <div id="timer"></div>
+        </header>
+        <hr />
+        <main>
+            <p id="captionTxt"></p>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Visitor</th>
+                    <th>Message</th>
+                </tr>
+                <tr>
+                    <td>14-02-2025</td>
+                    <td>sam</td>
+                    <td>Nice little site you have here</td>
+                </tr>
+                <tr>
+                    <td>02-03-2025</td>
+                    <td>anonymous</td>
+                    <td>Every page leads somewhere</td>
+                </tr>
+                <tr>
+                    <td>09-03-2025</td>
+                    <td>lina</td>
+                    <td>Love the colors, very retro!</td>
+                </tr>
+                <tr>
+                    <td>11-04-2025</td>
+                    <td>anonymous</td>
+                    <td>X-rays show what eyes miss</td>
+                </tr>
+                <tr>
+                    <td>30-05-2025</td>
+                    <td>omar</td>
+                    <td>Is anyone still maintaining this?</td>
+                </tr>
+                <tr>
+                    <td>18-06-2025</td>
+                    <td>anonymous</td>
+                    <td>If you can read this, keep going</td>
+                </tr>
+                <tr>
+                    <td>01-08-2025</td>
+                    <td>noor</td>
+                    <td>Found this by accident, cool</td>
+                </tr>
+                <tr>
+                    <td>23-09-2025</td>
+                    <td>anonymous</td>
+                    <td>Take the hint before it takes you</td>
+                </tr>
+                <tr class="hidden-row">
+                    <td>31-12-2025</td>
+                    <td>warden</td>
+                    <td>Only the nameless count. Read them in order.</td>
+                </tr>
+                <tr>
+                    <td>05-01-2026</td>
+                    <td>zayn</td>
+                    <td>Broken link on the about page</td>
+                </tr>
+                <tr>
+                    <td>11-02-2026</td>
+                    <td>hadi</td>
+                    <td>Happy new year, everyone</td>
+                </tr>
+            </table>
+
+            <form method="get" action="room2.html" onsubmit="return secondRoom()">
+                <label for="code">code:</label>
+                <input id="code" type="text">
+                <input type="submit" value="Enter">
+                <input id="hint" type="button" value="HINT">
+                <input id="nameField" name="name" type="hidden">
+                <input id="start" name="start" type="hidden">
+            </form>
+
+
+        </main>
+
+        <script src="room1.js"></script>
+    </body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Room 3</title>
+        <link rel="stylesheet" href="room3.css" />
+    </head>
+
+    <body>
+        <header>
+            <div id="name"></div>
+            <div id="timer"></div>
+        </header>
+        <hr />
+        <main>
+            <p id="captionTxt"></p>
+            <div class="log">
+                <span class="fileName">boot.log (recovered, out of order)</span>
+                <p>About went before Links.</p>
+                <p>Links went right after News.</p>
+                <p>Home went last.</p>
+                <p>News went after Gallery.</p>
+                <p>Contact went before About.</p>
+                <p>Gallery went right after Shop.</p>
+                <p>Blog went after Links.</p>
+                <p>Gallery went after About.</p>
+            </div>
+            <div class="buttons">
+                <button class="option">about</button>
+                <button class="option">blog</button>
+                <button class="option">contact</button>
+                <button class="option">gallery</button>
+                <button class="option">home</button>
+                <button class="option">links</button>
+                <button class="option">news</button>
+                <button class="option">shop</button>
+            </div>
+            <div class="slots">
+                <div class="slot">1</div>
+                <div class="slot">2</div>
+                <div class="slot">3</div>
+                <div class="slot">4</div>
+                <div class="slot">5</div>
+                <div class="slot">6</div>
+                <div class="slot">7</div>
+                <div class="slot">8</div>
+            </div>
+            <button id="undo">undo</button>
+            <button id="restore">RESTORE</button>
+            <p id="message"></p>
+            <form method="get" action="win.html" onsubmit="return fourthRoom();">
+                <label for="code">code:</label>
+                <input id="code" type="text" />
+                <input type="submit" value="Enter" />
+                <input id="nameField" name="name" type="hidden" />
+                <input id="start" name="start" type="hidden" />
+                <input id="left" name="left" type="hidden" />
+            </form>
+        </main>
+        <script src="room3.js"></script>
+    </body>
+</html>

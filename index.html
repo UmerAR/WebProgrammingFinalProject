@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+        <title>Escape Room</title>
+        <link rel="stylesheet" href="index.css" />
+    </head>
+
+    <body>
+        <div class="screen">
+            <h3>Vanguard v1.0 booting...</h3>
+            <h1>This site is scheduled for deletion in 12 minutes.</h1>
+            <h2>Can you save it?</h2>
+            <p>Identify yourself to continue.</p>
+            <form id="form" method="get" action="room1.html" onsubmit="return startRoom();">
+                <label for="name">name: </label>
+                <input name="name" id="name" type="text" autofocus />
+                <input name="start" id="start" type="hidden" />
+                <input type="submit" value="Enter" />
+            </form>
+        </div>
+        <footer></footer>
+        <script src="index.js"></script>
+    </body>
+</html>
