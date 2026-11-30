@@ -36,10 +36,11 @@ capTxt.innerText = "> " + playerName + ". The intercepted signal contains an acc
 
 let code = document.getElementById("code");
 function endRoom() {
-    document.getElementById("start").value = startTime;
-    if (code.value.trim().toLowerCase() === "") {
+    const guess = code.value.trim();
+    if (guess === "") {
         return false;
-    } else if (code.value.trim().toLowerCase() === "57241") {
+    } else if (guess === "57241") {
+        document.getElementById("left").value = Math.max(0, 720 - Math.floor((Date.now() - startTime) / 1000));
         return true;
     } else {
         code.classList.remove("wrong");
@@ -50,9 +51,3 @@ function endRoom() {
 }
 
 document.getElementById("nameField").value = playerName;
-
-let secondsLeft = 720 - Math.floor((Date.now() - startTime) / 1000);
-document.getElementById("left").value = secondsLeft;
-
-
-

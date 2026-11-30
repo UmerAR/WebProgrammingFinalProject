@@ -6,15 +6,10 @@ if (!playerName) {
     window.location.href = "index.html";
 }
 
-let secondsLeft;
-if (left !== null) {
-    secondsLeft = Number(left);
-} else {
-    secondsLeft = 720 - Math.floor((Date.now() - startTime) / 1000);
-}
+const secondsLeft = Number(left) || 0;
 
-let minutes = Math.floor(left / 60);
-let seconds = left % 60;
+let minutes = Math.floor(secondsLeft / 60);
+let seconds = secondsLeft % 60;
 
 if (seconds < 10) {
     seconds = "0" + seconds;
