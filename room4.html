@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Room 4</title>
+        <link rel="stylesheet" href="room4.css" />
+    </head>
+
+    <body>
+        <header>
+            <div id="name"></div>
+            <div id="timer"></div>
+        </header>
+        <hr />
+        <main>
+            <p id="captionTxt"></p>
+            <section class="transmission">
+                <p>INCOMING TRANSMISSION</p>
+                <audio controls>
+                    <source src="room4_signal_recovery.wav" type="audio/wav" />
+                    Your browser does not support audio playback.
+                </audio>
+                <p>Listen carefully to the transmission and count the number of beeps.</p>
+                <p style="font-size: 0.8em; margin-top: -9px;">(5 digits)</p>
+            </section>
+
+            <form method="get" action="win.html" onsubmit="return endRoom();">
+                <label for="code">code:</label>
+                <input id="code" type="text" maxlength="5" placeholder="_ _ _ _ _" autocomplete="off" />
+                <input type="submit" value="Enter" />
+                <input id="nameField" name="name" type="hidden" />
+                <input id="left" name="left" type="hidden" />
+            </form>
+        </main>
+        <script src="room4.js"></script>
+    </body>
+</html>

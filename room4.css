@@ -1,0 +1,78 @@
+body {
+    background-color: #0b120d;
+    color: #6fdb8c;
+    font-family: "Courier new", monospace;
+    font-size: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+}
+
+hr {
+    border-color: #6fdb8c;
+}
+
+form {
+    user-select: none;
+}
+
+form input {
+    background-color: inherit;
+    color: inherit;
+    font-family: inherit;
+    font-weight: bold;
+    border: 1px solid #6fdb8c;
+    border-radius: 3px;
+    padding: 5px 8px;
+}
+
+input[type="submit"],
+input[type="button"] {
+    cursor: pointer;
+}
+
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    background-color: #303631;
+}
+
+input:focus {
+    outline: none;
+}
+
+.wrong {
+    border: 1px solid red;
+    animation: shake 0.3s;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+}
+
+.transmission {
+    display: inline-block;
+    border: 2px dashed #35533d;
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 1.5em;
+}

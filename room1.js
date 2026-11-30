@@ -44,9 +44,9 @@ function secondRoom() {
     } else if (code.value.trim().toLowerCase() === "exit") {
         return true;
     } else {
-            code.classList.remove("wrong");
-            void code.offsetWidth;
-            code.classList.add("wrong");
+        code.classList.remove("wrong");
+        void code.offsetWidth;
+        code.classList.add("wrong");
         return false;
     }
 }
@@ -55,6 +55,23 @@ code.addEventListener("input", function () {
     code.classList.remove("wrong");
 });
 
-document.getElementById("hint").addEventListener("click", function () {
-    window.alert("Not everything on this page is visible at first glance.");
+let hintBtn = document.getElementById("hint");
+let hints = [
+    "1. Not everything on this page is visible at first glance.",
+    "2. Pay attention to visitors who didn't leave a name. (anonymous)",
+    "3. Read their messages from top to bottom. Take the first letter of each message."
+];
+let hintNum = 0;
+let hintMsg = "";
+hintBtn.addEventListener("click", function () {
+    if (hintNum < hints.length) {
+        hintMsg += hints[hintNum] + "\n\n";
+        hintNum++;
+
+
+        if (hintNum < hints.length) {
+            hintBtn.value = "Reveal hint " + Number(hintNum + 1) + "/3";
+        }
+    }
+        window.alert(hintMsg);
 });

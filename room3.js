@@ -118,3 +118,24 @@ function fourthRoom() {
 
 document.getElementById("start").value = startTime;
 document.getElementById("nameField").value = playerName;
+
+let hintBtn = document.getElementById("hint");
+let hints = [
+    'Start with the statements that tell you a page went "right after" another page. These give you consecutive pairs.',
+    "Contact comes before About, Shop comes immediately before Gallery, and News comes immediately before Links.",
+    "About comes before Gallery, Blog comes after Links, and Home is the last page. Use these clues to connect the pairs into one sequence."
+];
+let hintNum = 0;
+let hintMsg = "";
+hintBtn.addEventListener("click", function () {
+    if (hintNum < hints.length) {
+        hintMsg += hints[hintNum] + "\n\n";
+        hintNum++;
+
+
+        if (hintNum < hints.length) {
+            hintBtn.value = "Reveal hint " + Number(hintNum + 1) + "/3";
+        }
+    }
+        window.alert(hintMsg);
+});

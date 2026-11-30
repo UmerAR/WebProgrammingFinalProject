@@ -103,11 +103,13 @@ form input {
     padding: 5px 8px;
 }
 
-input[type="submit"] {
+input[type="submit"],
+input[type="button"]{
     cursor: pointer;
 }
 
-input[type="submit"]:hover {
+input[type="submit"]:hover,
+input[type="button"]:hover {
     background-color: #303631;
 }
 
