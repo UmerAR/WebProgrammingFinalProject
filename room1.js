@@ -5,7 +5,7 @@ const params = new URLSearchParams(window.location.search);
 const playerName = params.get("name");
 const startTime = Number(params.get("start"));
 
-uname.textContent = "USER " + playerName;
+uname.textContent = "USER " + playerName + "  |  ROOM 1/4";
 
 let timerId;
 function updateTimer() {
@@ -26,6 +26,7 @@ function updateTimer() {
     }
 
     timer.textContent = minutes + ":" + seconds;
+    timer.style.color = remaining <= 60 ? "#e5604d" : "";
 }
 
 updateTimer();
@@ -73,5 +74,5 @@ hintBtn.addEventListener("click", function () {
             hintBtn.value = "Reveal hint " + Number(hintNum + 1) + "/3";
         }
     }
-        window.alert(hintMsg);
+    window.alert(hintMsg);
 });

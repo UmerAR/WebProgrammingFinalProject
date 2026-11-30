@@ -5,7 +5,7 @@ const params = new URLSearchParams(window.location.search);
 const playerName = params.get("name");
 let startTime = Number(params.get("start"));
 
-uname.textContent = "USER " + playerName;
+uname.textContent = "USER " + playerName + "  |  ROOM 3/4";
 
 let timerId;
 function updateTimer() {
@@ -26,6 +26,7 @@ function updateTimer() {
     }
 
     timer.textContent = minutes + ":" + seconds;
+    timer.style.color = remaining <= 60 ? "#e5604d" : "";
 }
 
 updateTimer();
@@ -43,16 +44,14 @@ let selected = [];
 let selectedButtons = [];
 
 for (let i = 0; i < options.length; i++) {
-    options[i].addEventListener("click", function() {
+    options[i].addEventListener("click", function () {
         if (selected.length < 8) {
-            if (msg.classList.contains("wrongAns")) {
-                msg.textContent = "";
-            }
+            msg.textContent = "";
             msg.classList.remove("wrongAns");
             selected.push(options[i].textContent);
             selectedButtons.push(options[i]);
 
-            slots[selected.length - 1].textContent = selected[selected.length-1];
+            slots[selected.length - 1].textContent = selected[selected.length - 1];
             options[i].classList.add("selected");
             options[i].disabled = true;
         }
@@ -61,19 +60,19 @@ for (let i = 0; i < options.length; i++) {
 }
 
 let undo = document.getElementById("undo");
-undo.addEventListener("click", function() {
+undo.addEventListener("click", function () {
     if (selected.length > 0) {
         selected.pop();
         let lastButton = selectedButtons.pop();
         lastButton.disabled = false;
         lastButton.classList.remove("selected");
 
-        slots[selected.length].textContent = String(selected.length+1);
+        slots[selected.length].textContent = String(selected.length + 1);
     }
 });
 
 let restore = document.getElementById("restore");
-restore.addEventListener("click", function() {
+restore.addEventListener("click", function () {
     let correct = true;
     if (selected.length !== 8) {
         msg.textContent = "Pick all 8 options first.";
@@ -87,7 +86,7 @@ restore.addEventListener("click", function() {
     }
 
     if (correct) {
-        msg.textContent = "6204";
+        msg.textContent = "ACCESS CODE: 6204";
         undo.disabled = true;
         restore.disabled = true;
     } else {
@@ -121,9 +120,9 @@ document.getElementById("nameField").value = playerName;
 
 let hintBtn = document.getElementById("hint");
 let hints = [
-    'Start with the statements that tell you a page went "right after" another page. These give you consecutive pairs.',
-    "Contact comes before About, Shop comes immediately before Gallery, and News comes immediately before Links.",
-    "About comes before Gallery, Blog comes after Links, and Home is the last page. Use these clues to connect the pairs into one sequence."
+    '1. Start with the statements that tell you a page went "right after" another page. These give you consecutive pairs.',
+    "2. Contact comes before About, Shop comes immediately before Gallery, and News comes immediately before Links.",
+    "3. About comes before Gallery, Blog comes after Links, and Home is the last page. Use these clues to connect the pairs into one sequence."
 ];
 let hintNum = 0;
 let hintMsg = "";
@@ -137,5 +136,5 @@ hintBtn.addEventListener("click", function () {
             hintBtn.value = "Reveal hint " + Number(hintNum + 1) + "/3";
         }
     }
-        window.alert(hintMsg);
+    window.alert(hintMsg);
 });

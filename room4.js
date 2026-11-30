@@ -5,7 +5,7 @@ const params = new URLSearchParams(window.location.search);
 const playerName = params.get("name");
 const startTime = Number(params.get("start"));
 
-uname.textContent = "USER " + playerName;
+uname.textContent = "USER " + playerName + "  |  ROOM 4/4";
 
 let timerId;
 function updateTimer() {
@@ -26,6 +26,7 @@ function updateTimer() {
     }
 
     timer.textContent = minutes + ":" + seconds;
+    timer.style.color = remaining <= 60 ? "#e5604d" : "";
 }
 
 updateTimer();
@@ -51,3 +52,24 @@ function endRoom() {
 }
 
 document.getElementById("nameField").value = playerName;
+
+let hintBtn = document.getElementById("hint");
+let hints = [
+    "1. The beeps come in clusters separated by pauses.",
+    "2. Each cluster is one digit. Count the beeps inside each cluster.",
+    "3. There are 5 clusters, one per digit. Enter them in the order you hear them."
+];
+let hintNum = 0;
+let hintMsg = "";
+hintBtn.addEventListener("click", function () {
+    if (hintNum < hints.length) {
+        hintMsg += hints[hintNum] + "\n\n";
+        hintNum++;
+
+
+        if (hintNum < hints.length) {
+            hintBtn.value = "Reveal hint " + Number(hintNum + 1) + "/3";
+        }
+    }
+    window.alert(hintMsg);
+});
